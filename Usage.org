@@ -21,3 +21,5 @@
     PF = np.asarray([np.asarray(y) for y in Optimize.y_Pareto])
     PS = np.asarray([np.asarray(x) for x in Optimize.x_Pareto])
 #+end_src
+
+Each optimization problem is seem as an instance of the class *MOBayesianOpt*
