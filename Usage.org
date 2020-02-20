@@ -1,0 +1,23 @@
+
+* Usage of the method
+
+#+begin_src python
+    Optimize = by.MOBayesianOpt(target=target,
+                                NObj=2,
+                                NParam=NParam,
+                                pbounds=PB,
+                                Picture=False,
+                                TPF=np.asarray([f1, f2]).T,
+                                verbose=verbose,
+                                n_restarts_optimizer=args.NRest,
+                                Filename=args.Filename)
+
+    Optimize.initialize(init_points=N_init)
+
+    front, pop = Optimize.maximize(n_iter=NIter,
+                                   prob=Prob, q=Q,
+                                   ReduceProb=args.Reduce)
+
+    PF = np.asarray([np.asarray(y) for y in Optimize.y_Pareto])
+    PS = np.asarray([np.asarray(x) for x in Optimize.x_Pareto])
+#+end_src
