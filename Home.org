@@ -1,1 +1,5 @@
 Welcome to the MOBOpt wiki!
+
+MOBOps stands for *Multi-Objective Bayesian Optimization*
+
+1. [[./Usage.org][Usage]]
