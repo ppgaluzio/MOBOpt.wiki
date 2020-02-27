@@ -15,5 +15,9 @@ def objective(x):
     Input: x --> 1-D np.array with NParams elements
     """
     ...
-    return np.array(f1(x), f2(x), ..., f_Nobj(x))
+    return np.array(f1(x), f2(x), ..., f_NObj(x))
 #+end_src
+
+Where ~x~ is a ~np.array~ with the arguments of the objectives, ~NParam~ is the dimensionality of the search space, ~fi~ is one of the /i/-th of the ~NObj~ different objectives.
+
+** Calling the optimizer
