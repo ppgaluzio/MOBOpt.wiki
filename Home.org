@@ -7,3 +7,13 @@ MOBOps stands for *Multi-Objective Bayesian Optimization!*
 ** Specifying the objective functions
 
 In order to use the ~MOBOpt~ package it is necessary to specify a function that is going to be optimized.
+
+#+begin_src python
+def objective(x):
+    """ Objective functions to be optimized
+
+    Input: x --> 1-D np.array with NParams elements
+    """
+    ...
+    return np.array(f1(x), f2(x), ..., f_Nobj(x))
+#+end_src
