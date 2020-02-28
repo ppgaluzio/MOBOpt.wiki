@@ -1,0 +1,144 @@
+
+# Table of Contents
+
+1.  [`MOBayesianOpt`](#orgc42466b)
+    1.  [Parameters](#org7bf4367)
+        1.  [Output](#orgff10037)
+    2.  [Methods](#org9b30314)
+        1.  [`initialize`](#org70b190a)
+    3.  [Attributes](#orgb94fc88)
+
+
+
+<a id="orgc42466b"></a>
+
+# `MOBayesianOpt`
+
+    class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
+                        verbose=False, Picture=True, TPF=None,
+                        n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+
+A `MOBayesianOpt` object represents a full multi-objective optimization problem.
+
+
+<a id="org7bf4367"></a>
+
+## Parameters
+
+-   **target:** Functions to be optimized
+
+        def target(x): # x is a np.array
+            return [f_1, f_2, ..., f_NObj]
+
+-   **NObj:** `int`, Number of objective functions
+
+-   **NParam:** `int`, Number of parameters for the objective function
+    arguments (in other words the dimension of the search
+    space). `len(x) == NParam` returns `True`
+
+-   **pbounds:** `numpy.ndarray` with bounds for each parameter,
+    `pbounds.shape` must be equal to `(NParam,2)`
+
+    For example, for a problem with three dimensional search
+    space, with variables *x, y* and *z*, `pbounds` would be
+    similar to:
+
+        pbounds = numpy.array([[x_min, x_max], [y_min, y_max], [z_min, z_max]])
+
+    Where the values `x_min` and `x_max` could be any real value
+    or `None`, in which case that variable does not have a
+    lower and/or upper bound.
+
+-   **constraints:** list of dictionary with constraints `[{'type': 'ineq',
+                     'fun': constr_fun}, ...]`, only inequality constraints
+    are implemented. The `constr_fun` is the constraint
+    function defined as:
+
+        def constr_fun(x):
+            return g(x) # >= 0
+
+-   **verbose:** `bool`, (default `False`) whether or not to print progress
+
+-   **Picture:** `bool`, (default `True`) whether or not to plot PF
+    convergence
+
+-   **TPF:** `numpyp.ndarray`, (default `None`). Array with the True Pareto
+    Front for calculation of convergence metrics
+
+-   **n<sub>restarts</sub><sub>optimizer</sub>:** `int`, (default 10) [GaussianProcessRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html)
+    parameter, the number of restarts of the optimizer for finding
+    the kernel’s parameters which maximize the log-marginal
+    likelihood. For complicated objective functions larger values of
+    `n_restarts_optimizer` are desirable.
+
+-   **Filename:** `str`, (default `None`), Partial metrics will be saved at a
+    file named `Filename`, if `None` nothing is saved.  If a
+    file with the same name already exists the output is
+    appended to the existing file, otherwise a new file is
+    created.  See description of what is saved in the Output
+    section.
+
+-   **MetricsPS:** `bool`, (default `True`), whether or not to calculate
+    metrics with the Pareto Set points
+
+
+<a id="orgff10037"></a>
+
+### Output
+
+In file `Filename` each column corresponds to the following:
+
+-   **`NDim`:** Dimensionality of the search space
+-   **`Iter`:** Total number of objective function evaluation (including
+    initial points)
+-   **`N_init`:** Initial points in the current run of the code
+-   **`NPF`:** Number of points of the Pareto Front used to calculate the
+    metrics in this row
+-   **`GD`:** Generational distance
+-   **`SS`:** Spread
+-   **`HV`:** Hyervolume
+-   **`HausDist`:** Haussdorf Distance
+-   **`Cover`:** Coverage
+-   **`GDPS`:** Generational distance calculated from points in the Pareto
+    Set
+-   **`SSPS`:** Spread calculated from points in the Pareto Set
+-   **`HDPS`:** Haussdorf distance calculated from points in the Pareto Set
+-   **`Prob`:** Probability of random point selection of next iteration
+    point
+-   **`q`:** weight between Search space and objective space when selecting next
+    iteration point
+    -   **`q = 1`:** objective space only
+    -   **`q = 0`:** search space only
+
+-   **`Front`:** Filename where current Pareto front approximation is saved
+
+The data in this file is may be saved from several different runs of
+the code, with different parameters and can be used for statistical
+purposes through Pandas filtering tools. Non-available values are
+replaced with `numpy.nan`.
+
+
+<a id="org9b30314"></a>
+
+## Methods
+
+
+<a id="org70b190a"></a>
+
+### `initialize`
+
+    initialize(self, init_points=None, Points=[])
+
+Initialize the optimization method by evaluating the objective
+functions on selected locations
+
+1.  Parameters
+
+    -   **`init_points`:** `int`, Number of random points in which to probe the
+        objective functions
+    -   **`points`:** list of points in which to sample the method
+
+
+<a id="orgb94fc88"></a>
+
+## Attributes
