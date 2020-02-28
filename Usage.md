@@ -210,6 +210,18 @@ The method returns a tuple `(front, pop)`, where:
 - `front`: `numpy.array` with Pareto front approximation. `front.shape=(n_pts, NObj)`
 - `pop`: `numpy.array` with Pareto set approximation (in search space). `front.shape=(n_pts, NParam)`
 
+### WriteSpace
+
+```python
+WriteSpace(filename="space"):
+```
+
+### ReadSpace
+
+```python
+ReadSpace(self, filename="space.npz"):
+```
+
 <a id="orgb94fc88"></a>
 
 ## Attributes
