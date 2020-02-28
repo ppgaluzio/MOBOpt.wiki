@@ -100,11 +100,15 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
              or ~None~, in which case that variable does not have a
              lower and/or upper bound.
 
-- constraints :: list of dictionary with constraints
-                 [{'type': 'ineq', 'fun': constr_fun}, ...]
+- constraints :: list of dictionary with constraints ~[{'type': 'ineq',
+                 'fun': constr_fun}, ...]~, only inequality constraints
+                 are implemented. The ~constr_fun~ is the constraint
+                 function defined as:
 
-                   def constr_fun(x):
-                       return g(x) # >= 0
+                 #+begin_src Python
+                 def constr_fun(x):
+                     return g(x) # >= 0
+                 #+end_src
 
 - verbose :: ~bool~, (default ~False~) whether or not to print progress
 
@@ -114,10 +118,11 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 - TPF :: ~numpyp.ndarray~, (default ~None~). Array with the True Pareto
          Front for calculation of convergence metrics
 
-- n_restarts_optimizer :: ~int~, (default 10)
-     [[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]] parameter, the number of restarts of the optimizer for
-             finding the kernel’s parameters which maximize the log-marginal
-             likelihood. For complicated objective functions larger values of ~n_restarts_optimizer~ are desirable.
+- n_restarts_optimizer :: ~int~, (default 10) [[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]]
+     parameter, the number of restarts of the optimizer for finding
+     the kernel’s parameters which maximize the log-marginal
+     likelihood. For complicated objective functions larger values of
+     ~n_restarts_optimizer~ are desirable.
 
 - Filename :: ~str~, (default ~None~), Partial metrics will be saved at a
               file named =Filename=, if ~None~ nothing is saved.  If a
