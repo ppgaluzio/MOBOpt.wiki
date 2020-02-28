@@ -79,18 +79,21 @@
 
 * =MOBayesianOpt=
 
-This is the object provided in this package. These are the arguments it takes when instantiated:
-
 #+begin_src Python
 class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
                     verbose=False, Picture=True, TPF=None,
                     n_restarts_optimizer=100, Filename=None, MetricsPS=True)
 #+end_src
 
+A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 
-        target  -- functions to be optimized
-                   def target(x): x is a np.array
-                       return [f_1, f_2, ..., f_NObj]
+** Parameters
+
+- target :: functions to be optimized
+            #+begin_src Python
+            def target(x): x is a np.array
+                return [f_1, f_2, ..., f_NObj]
+            #+end_src
 
         NObj    -- Number of objective functions
 
