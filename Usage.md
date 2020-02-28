@@ -144,9 +144,9 @@ functions on selected locations
 
 ####  Parameters
 
-    -   **`init_points`:** `int`, Number of random points in which to probe the
-        objective functions
-    -   **`points`:** list of points in which to sample the method
+-   **`init_points`:** `int`, Number of random points in which to
+probe the objective functions
+-   **`points`:** list of points in which to sample the method
 
 
 <a id="orgb94fc88"></a>
