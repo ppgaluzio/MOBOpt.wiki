@@ -24,6 +24,7 @@ Based on the mono-objective optimizer available at [Bayesian Optimization](https
 In order to use the `MOBOpt` package it is necessary to specify a
 function that is going to be optimized.
 
+    ```python
     def objective(x):
         """ Objective functions to be optimized
 
@@ -31,6 +32,7 @@ function that is going to be optimized.
         """
         ...
         return np.array(f1(x), f2(x), ..., f_NObj(x))
+    ```
 
 Where `x` is a `np.array` with the arguments of the objectives, `NParam` is
 the dimensionality of the search space, `fi` is the *i*-th of the `NObj`
