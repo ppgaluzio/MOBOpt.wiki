@@ -131,7 +131,7 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
          Front for calculation of convergence metrics
 
 - n_restarts_optimizer :: ~int~, (default 10)
-     =[[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]]= parameter, the number of restarts of the optimizer for
+     [[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]] parameter, the number of restarts of the optimizer for
              finding the kernel’s parameters which maximize the log-marginal
              likelihood. For complicated objective functions larger values of ~n_restarts_optimizer~ are desirable.
 
