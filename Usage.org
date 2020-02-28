@@ -137,5 +137,8 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 
 - Filename :: ~str~, (default ~None~), Partial metrics will be
              saved at a file named =Filename=, if ~None~ nothing is saved.
+             See description of what is save [[*Output][here]].
 
 - MetricsPS :: ~bool~, (default ~True~), whether or not to calculate metrics with the Pareto Set points
+
+*** Output
