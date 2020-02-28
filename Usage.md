@@ -210,10 +210,11 @@ The method returns a tuple `(front, pop)`, where:
 - `front`: `numpy.array` with Pareto front approximation. `front.shape=(n_pts, NObj)`
 - `pop`: `numpy.array` with Pareto set approximation (in search space). `front.shape=(n_pts, NParam)`
 
-
-
-
-
 <a id="orgb94fc88"></a>
 
 ## Attributes
+
+The object has the following attributes:
+
+- `y_Pareto`: list of non-dominated points in objective space
+- `x_Pareto`: list of non-dominated points in search space
