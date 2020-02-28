@@ -60,22 +60,6 @@
 
 # * Output
 
-# In file ~metrics.dat~ (the name is specifie)there will be saved  each column corresponds to the following:
-# - ~NDim~ :: Dimensionality of the search space
-# - ~Iter~ :: Número de avaliações da função objetivo
-# - ~N_init~ :: Pontos iniciais
-# - ~NPF~ :: N. de pts na PF
-# - ~GD~ :: Generational distance
-# - ~SS~ :: Spread
-# - ~HV~ :: Hyervolume
-# - ~HausDist~ :: Haussdorf Distance
-# - ~Cover~ :: Coverage
-# - ~GDPS~ :: measured by PS
-# - ~SSPS~ :: Spread measured by PS
-# - ~HDPS~ :: Haussdorf distance measured by PS
-# - ~Prob~ :: Probability
-# - ~q~ :: Q
-# - ~Front~ :: Front Filename
 
 * =MOBayesianOpt=
 
@@ -135,10 +119,43 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
              finding the kernel’s parameters which maximize the log-marginal
              likelihood. For complicated objective functions larger values of ~n_restarts_optimizer~ are desirable.
 
-- Filename :: ~str~, (default ~None~), Partial metrics will be
-             saved at a file named =Filename=, if ~None~ nothing is saved.
-             See description of what is save [[*Output][here]].
+- Filename :: ~str~, (default ~None~), Partial metrics will be saved at a
+              file named =Filename=, if ~None~ nothing is saved.  If a
+              file with the same name already exists the output is
+              appended to the existing file, otherwise a new file is
+              created.  See description of what is saved in the Output
+              section.
 
-- MetricsPS :: ~bool~, (default ~True~), whether or not to calculate metrics with the Pareto Set points
+- MetricsPS :: ~bool~, (default ~True~), whether or not to calculate
+               metrics with the Pareto Set points
 
 *** Output
+In file ~Filename~ each column corresponds to the following:
+- ~NDim~ :: Dimensionality of the search space
+- ~Iter~ :: Total number of objective function evaluation (including
+            initial points)
+- ~N_init~ :: Initial points in the current run of the code
+- ~NPF~ :: Number of points of the Pareto Front used to calculate the
+           metrics in this row
+- ~GD~ :: Generational distance
+- ~SS~ :: Spread
+- ~HV~ :: Hyervolume
+- ~HausDist~ :: Haussdorf Distance
+- ~Cover~ :: Coverage
+- ~GDPS~ :: Generational distance calculated from points in the Pareto
+            Set
+- ~SSPS~ :: Spread calculated from points in the Pareto Set
+- ~HDPS~ :: Haussdorf distance calculated from points in the Pareto Set
+- ~Prob~ :: Probability of random point selection of next iteration
+            point
+- ~q~ :: weight between Search space and objective space when selecting next
+            iteration point
+            - ~q = 1~ :: objective space only
+            - ~q = 0~ :: search space only
+
+- ~Front~ :: Filename where current Pareto front approximation is saved
+
+The data in this file is may be saved from several different runs of
+the code, with different parameters and can be used for statistical
+purposes through Pandas filtering tools. Non-available values are
+replaced with ~numpy.nan~.
