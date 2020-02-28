@@ -81,11 +81,11 @@
 
 This is the object provided in this package. These are the arguments it takes when instantiated:
 
-~class MOBayesianOpt(object):
-
-    def __init__(self, target, NObj, NParam, pbounds, constraints=[],
-                 verbose=False, Picture=True, TPF=None,
-                 n_restarts_optimizer=100, Filename=None, MetricsPS=True):~
+#+begin_src Python
+class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
+                    verbose=False, Picture=True, TPF=None,
+                    n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+#+end_src
 
 
         target  -- functions to be optimized
