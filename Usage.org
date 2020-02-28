@@ -122,10 +122,9 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
                    def constr_fun(x):
                        return g(x) # >= 0
 
-- verbose :: Whether or not to print progress (default False)
+- verbose :: ~boolean,~ (default ~False~) whether or not to print progress
 
-- Picture :: boolean (default True)
-                   whether or not to plot PF convergence
+- Picture :: ~boolean,~ (default ~True~) whether or not to plot PF convergence
 
 - TPF :: np.ndarray (default None)
                Array with the True Pareto Front for calculation of
@@ -142,5 +141,3 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 
 - MetricsPS :: boolean (default True)
              whether os not to calculate metrics with the Pareto Set points
-
-        Based heavily on github.com/fmfn/BayesianOptimization
