@@ -164,6 +164,46 @@ maximize(n_iter=100,
          **gp_params)
 ```
 
+The main method of the class, it actually runs the optimizer.
+
+#### Parameters
+
+- **`n_iter`:** `int` (default 100), number of iterations of the
+  method. Each iteration corresponds to a call of the objective
+  function.
+
+- **`prob`:** `float` ( 0 < prob < 1, default 0.1), probability of
+            chosing next iteration point randomly
+
+- **`ReduceProb`:** `bool` (default `False`) if `True` prob is
+            linearly reduced to zero along the iterations of the
+            method
+
+- **`q`:** `float` ( 0 < q < 1.0, default 0.5 ) weight between Search
+            space and objective space when selecting next iteration
+            point
+            - `q = 1`: objective space only
+            - `q = 0`: search space only
+
+- **`n_pts`:** `int`, effective size of the pareto front (`len(front)
+            = n_pts`)
+
+- **`SaveInterval`:** `int`, at every `SaveInterval` save a npz file
+  with the full pareto front at that iteration. The Pareto front data
+  is retrieved using the `numpy.load` command, which will return a
+  dictionary with the following keys:
+
+  - `"Front"`: `numpy.array` with current Pareto front approximation
+  - `"Pop"`: `numpy.array` with coordinates in search space of current
+    Pareto front approximation
+  - `"PF"`: list of current probed non-dominated points in objective
+    space
+  - `"PS"`: list of current probed non-dominated points in search
+    space
+
+- **`FrontSampling`:** `list` of `ints`, Number of points to sample
+  the pareto front for metrics
+
 <a id="orgb94fc88"></a>
 
 ## Attributes
