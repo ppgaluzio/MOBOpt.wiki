@@ -104,7 +104,7 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 - pbounds :: ~numpy.ndarray~ with bounds for each parameter,
              ~pbounds.shape~ must be equal to ~(NParam,2)~
 
-
+             Teste tese
 
         constraints -- list of dictionary with constraints
                    [{'type': 'ineq', 'fun': constr_fun}, ...]
