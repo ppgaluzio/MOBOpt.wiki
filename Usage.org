@@ -116,31 +116,31 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
              or ~None~, in which case that variable does not have a
              lower and/or upper bound.
 
-        constraints -- list of dictionary with constraints
-                   [{'type': 'ineq', 'fun': constr_fun}, ...]
+- constraints :: list of dictionary with constraints
+                 [{'type': 'ineq', 'fun': constr_fun}, ...]
 
                    def constr_fun(x):
                        return g(x) # >= 0
 
-        verbose -- Whether or not to print progress (default False)
+- verbose :: Whether or not to print progress (default False)
 
-        Picture -- boolean (default True)
+- Picture :: boolean (default True)
                    whether or not to plot PF convergence
 
-        TPF -- np.ndarray (default None)
+- TPF :: np.ndarray (default None)
                Array with the True Pareto Front for calculation of
                convergence metrics
 
-        n_restarts_optimizer -- int (default 100)
-             GP parameter, the number of restarts of the optimizer for
+- n_restarts_optimizer :: int (default 100)
+     GP parameter, the number of restarts of the optimizer for
              finding the kernel’s parameters which maximize the log-marginal
              likelihood.
 
-        Filename -- string (default None)
+- Filename :: string (default None)
              Partial metrics will be
              saved at filename, if None nothing is saved
 
-        MetricsPS -- boolean (default True)
+- MetricsPS :: boolean (default True)
              whether os not to calculate metrics with the Pareto Set points
 
         Based heavily on github.com/fmfn/BayesianOptimization

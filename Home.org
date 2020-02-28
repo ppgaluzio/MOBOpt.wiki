@@ -2,6 +2,8 @@ Welcome to the MOBOpt wiki!
 
 MOBOps stands for *Multi-Objective Bayesian Optimization*
 
+Based on the mono-objective optimizer available at [[github.com/fmfn/BayesianOptimization]]
+
 * Getting started
 
 ** Specifying the objective functions
