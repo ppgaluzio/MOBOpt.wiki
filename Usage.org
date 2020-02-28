@@ -1,123 +1,75 @@
-#+TITLE: General Usage
+Welcome to the MOBOpt wiki!
 
-* =MOBayesianOpt=
+MOBOps stands for *Multi-Objective Bayesian Optimization*
 
-#+begin_src Python
-class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
-                    verbose=False, Picture=True, TPF=None,
-                    n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+Based on the mono-objective optimizer available at github.com/fmfn/BayesianOptimization
+
+* Getting started
+
+** Specifying the objective functions
+
+In order to use the ~MOBOpt~ package it is necessary to specify a
+function that is going to be optimized.
+
+#+begin_src python
+def objective(x):
+    """ Objective functions to be optimized
+
+    Input: x --> 1-D np.array with NParam elements
+    """
+    ...
+    return np.array(f1(x), f2(x), ..., f_NObj(x))
 #+end_src
 
-A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
+Where ~x~ is a ~np.array~ with the arguments of the objectives, ~NParam~ is
+the dimensionality of the search space, ~fi~ is the /i/-th of the ~NObj~
+different objectives.
 
-** Parameters
+** Calling the optimizer
 
-- target :: Functions to be optimized
-            #+begin_src Python
-            def target(x): # x is a np.array
-                return [f_1, f_2, ..., f_NObj]
-            #+end_src
+To use the optimizer, it is necessary to instantiate a ~MOBayesianOpt~
+object.
 
-- NObj :: ~int~, Number of objective functions
+#+begin_src python
+import mobopt as mo
 
-- NParam :: ~int~, Number of parameters for the objective function
-            arguments (in other words the dimension of the search
-            space). ~len(x) == NParam~ returns ~True~
-
-- pbounds :: ~numpy.ndarray~ with bounds for each parameter,
-             ~pbounds.shape~ must be equal to ~(NParam,2)~
-
-             For example, for a problem with three dimensional search
-             space, with variables /x, y/ and /z/, ~pbounds~ would be
-             similar to:
-
-             #+begin_src Python
-             pbounds = numpy.array([[x_min, x_max], [y_min, y_max], [z_min, z_max]])
-             #+end_src
-
-             Where the values ~x_min~ and ~x_max~ could be any real value
-             or ~None~, in which case that variable does not have a
-             lower and/or upper bound.
-
-- constraints :: list of dictionary with constraints ~[{'type': 'ineq',
-                 'fun': constr_fun}, ...]~, only inequality constraints
-                 are implemented. The ~constr_fun~ is the constraint
-                 function defined as:
-
-                 #+begin_src Python
-                 def constr_fun(x):
-                     return g(x) # >= 0
-                 #+end_src
-
-- verbose :: ~bool~, (default ~False~) whether or not to print progress
-
-- Picture :: ~bool~, (default ~True~) whether or not to plot PF
-             convergence
-
-- TPF :: ~numpyp.ndarray~, (default ~None~). Array with the True Pareto
-         Front for calculation of convergence metrics
-
-- n_restarts_optimizer :: ~int~, (default 10) [[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]]
-     parameter, the number of restarts of the optimizer for finding
-     the kernel’s parameters which maximize the log-marginal
-     likelihood. For complicated objective functions larger values of
-     ~n_restarts_optimizer~ are desirable.
-
-- Filename :: ~str~, (default ~None~), Partial metrics will be saved at a
-              file named =Filename=, if ~None~ nothing is saved.  If a
-              file with the same name already exists the output is
-              appended to the existing file, otherwise a new file is
-              created.  See description of what is saved in the Output
-              section.
-
-- MetricsPS :: ~bool~, (default ~True~), whether or not to calculate
-               metrics with the Pareto Set points
-
-*** Output
-In file ~Filename~ each column corresponds to the following:
-- ~NDim~ :: Dimensionality of the search space
-- ~Iter~ :: Total number of objective function evaluation (including
-            initial points)
-- ~N_init~ :: Initial points in the current run of the code
-- ~NPF~ :: Number of points of the Pareto Front used to calculate the
-           metrics in this row
-- ~GD~ :: Generational distance
-- ~SS~ :: Spread
-- ~HV~ :: Hyervolume
-- ~HausDist~ :: Haussdorf Distance
-- ~Cover~ :: Coverage
-- ~GDPS~ :: Generational distance calculated from points in the Pareto
-            Set
-- ~SSPS~ :: Spread calculated from points in the Pareto Set
-- ~HDPS~ :: Haussdorf distance calculated from points in the Pareto Set
-- ~Prob~ :: Probability of random point selection of next iteration
-            point
-- ~q~ :: weight between Search space and objective space when selecting next
-            iteration point
-            - ~q = 1~ :: objective space only
-            - ~q = 0~ :: search space only
-
-- ~Front~ :: Filename where current Pareto front approximation is saved
-
-The data in this file is may be saved from several different runs of
-the code, with different parameters and can be used for statistical
-purposes through Pandas filtering tools. Non-available values are
-replaced with ~numpy.nan~.
-
-** Methods
-*** =initialize=
-
-#+begin_src Python
-initialize(self, init_points=None, Points=[])
+Optimizer = mo.MOBayesianOpt(target=objective,
+                             NObj=NObj,
+                             NParam=NParam,
+                             pbounds=bounds)
 #+end_src
 
-Initialize the optimization method by evaluating the objective
-functions on selected locations
+The required arguments are:
 
-**** Parameters
+1. ~target~: the function to be optimized;
+2. ~NObj~: the number of objective functions;
+3. ~NParam~: the dimensionality of the search space;
+4. ~pbounds~: numpy array with shape ~(NParam, 2)~ specifying the bounds
+   for the variables in the search space.
 
-- ~init_points~ :: ~int~, Number of random points in which to probe the
-                   objective functions
-- ~points~ :: list of points in which to sample the method
+It is necessary to call the method ~initialize~ which probes the
+objective functions the first random initial points necessary to
+initialize the method. The parameter ~init_points~ specifies how many
+random points will be calculated.
 
-** Attributes
+#+begin_src python
+Optimizer.initialize(init_points=2)
+#+end_src
+
+And finally, the ~maximize~ method will actually run the optimization
+algorithm, it requires the argument ~n_iter~ which defines the number of
+iterations of the method (effectively the number of calls of the
+objective function)
+
+#+begin_src python
+front, pop = Optimizer.maximize(n_iter=NIter)
+#+end_src
+
+The ~maximize~ method returns two variables:
+
+- ~front~ :: np.array of shape ~(nPts, NObj)~, with the Pareto Front of
+             the problem (results in objective space)
+- ~pop~ :: np.array of shape ~(nPts, NParam)~, with the Pareto Set of the
+           problem (results in search space)
+
+In both cases ~nPts~ represent the number of points in the Pareto Front.
