@@ -142,7 +142,7 @@ initialize(self, init_points=None, Points=[])
 Initialize the optimization method by evaluating the objective
 functions on selected locations
 
-1.  Parameters
+####  Parameters
 
     -   **`init_points`:** `int`, Number of random points in which to probe the
         objective functions
