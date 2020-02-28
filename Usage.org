@@ -105,5 +105,19 @@ purposes through Pandas filtering tools. Non-available values are
 replaced with ~numpy.nan~.
 
 ** Methods
-*** =initialize(self, init_points=None, Points=[])=
+*** =initialize=
+
+#+begin_src Python
+initialize(self, init_points=None, Points=[])
+#+end_src
+
+Initialize the optimization method by evaluating the objective
+functions on selected locations
+
+**** Parameters
+
+- ~init_points~ :: ~int~, Number of random points in which to probe the
+                   objective functions
+- ~points~ :: list of points in which to sample the method
+
 ** Attributes
