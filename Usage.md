@@ -204,6 +204,16 @@ The main method of the class, it actually runs the optimizer.
 - **`FrontSampling`:** `list` of `ints`, Number of points to sample
   the pareto front for metrics
 
+#### Returns
+
+The method returns a tuple `(front, pop)`, where:
+- `front`: `numpy.array` with Pareto front approximation. `front.shape=(n_pts, NObj)`
+- `pop`: `numpy.array` with Pareto set approximation (in search space). `front.shape=(n_pts, NParam)`
+
+
+
+
+
 <a id="orgb94fc88"></a>
 
 ## Attributes
