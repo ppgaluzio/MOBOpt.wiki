@@ -153,6 +153,10 @@ probe the objective functions
 
 ### `maximize`
 
+```python
+maximize(n_iter=100, prob=0.1, ReduceProb=False, q=0.5, n_pts=100, SaveInterval=10, FrontSampling=[10, 25, 50, 100], **gp_params)
+```
+
 <a id="orgb94fc88"></a>
 
 ## Attributes
