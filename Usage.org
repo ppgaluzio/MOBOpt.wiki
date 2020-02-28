@@ -124,14 +124,14 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 
 - verbose :: ~boolean~, (default ~False~) whether or not to print progress
 
-- Picture :: ~boolean~, (default ~True~) whether or not to plot PF convergence
+- Picture :: ~boolean~, (default ~True~) whether or not to plot PF
+             convergence
 
-- TPF :: np.ndarray (default None)
-               Array with the True Pareto Front for calculation of
-               convergence metrics
+- TPF :: ~numpyp.ndarray~, (default ~None~). Array with the True Pareto
+         Front for calculation of convergence metrics
 
-- n_restarts_optimizer :: int (default 100)
-     GP parameter, the number of restarts of the optimizer for
+- n_restarts_optimizer :: ~int~, (default 100)
+     =[[https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html][GaussianProcessRegressor]]= parameter, the number of restarts of the optimizer for
              finding the kernel’s parameters which maximize the log-marginal
              likelihood.
 
