@@ -7,6 +7,8 @@
     2.  [Methods](#org9b30314)
         1.  [`initialize`](#org70b190a)
         2.  [`maximize`](#maximize_link)
+        3.  [`WriteSpace`](#write_link)
+        4.  [`ReadSpace`](#read_link)
     3.  [Attributes](#orgb94fc88)
 
 
@@ -210,11 +212,15 @@ The method returns a tuple `(front, pop)`, where:
 - `front`: `numpy.array` with Pareto front approximation. `front.shape=(n_pts, NObj)`
 - `pop`: `numpy.array` with Pareto set approximation (in search space). `front.shape=(n_pts, NParam)`
 
+<a id="write_link"></a>
+
 ### WriteSpace
 
 ```python
 WriteSpace(filename="space"):
 ```
+
+<a id="read_link"></a>
 
 ### ReadSpace
 
