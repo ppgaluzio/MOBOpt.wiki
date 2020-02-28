@@ -14,9 +14,11 @@
 
 # `MOBayesianOpt`
 
-    class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
-                        verbose=False, Picture=True, TPF=None,
-                        n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+```python
+class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
+                    verbose=False, Picture=True, TPF=None,
+                    n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+```
 
 A `MOBayesianOpt` object represents a full multi-objective optimization problem.
 
@@ -27,8 +29,10 @@ A `MOBayesianOpt` object represents a full multi-objective optimization problem.
 
 -   **target:** Functions to be optimized
 
-        def target(x): # x is a np.array
-            return [f_1, f_2, ..., f_NObj]
+```python
+def target(x): # x is a np.array
+    return [f_1, f_2, ..., f_NObj]
+```
 
 -   **NObj:** `int`, Number of objective functions
 
@@ -43,7 +47,9 @@ A `MOBayesianOpt` object represents a full multi-objective optimization problem.
     space, with variables *x, y* and *z*, `pbounds` would be
     similar to:
 
-        pbounds = numpy.array([[x_min, x_max], [y_min, y_max], [z_min, z_max]])
+```python
+pbounds = numpy.array([[x_min, x_max], [y_min, y_max], [z_min, z_max]])
+```
 
     Where the values `x_min` and `x_max` could be any real value
     or `None`, in which case that variable does not have a
@@ -54,8 +60,10 @@ A `MOBayesianOpt` object represents a full multi-objective optimization problem.
     are implemented. The `constr_fun` is the constraint
     function defined as:
 
-        def constr_fun(x):
-            return g(x) # >= 0
+```python
+def constr_fun(x):
+    return g(x) # >= 0
+```
 
 -   **verbose:** `bool`, (default `False`) whether or not to print progress
 
@@ -127,7 +135,9 @@ replaced with `numpy.nan`.
 
 ### `initialize`
 
-    initialize(self, init_points=None, Points=[])
+```python
+initialize(self, init_points=None, Points=[])
+```
 
 Initialize the optimization method by evaluating the objective
 functions on selected locations
