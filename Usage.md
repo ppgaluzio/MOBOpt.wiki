@@ -6,7 +6,7 @@
         1.  [Output](#orgff10037)
     2.  [Methods](#org9b30314)
         1.  [`initialize`](#org70b190a)
-        2.  [`maximize`](maximize_link)
+        2.  [`maximize`](#maximize_link)
     3.  [Attributes](#orgb94fc88)
 
 
