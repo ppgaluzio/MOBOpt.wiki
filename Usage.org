@@ -89,13 +89,13 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 
 ** Parameters
 
-- target :: functions to be optimized
+- target :: Functions to be optimized
             #+begin_src Python
             def target(x): x is a np.array
                 return [f_1, f_2, ..., f_NObj]
             #+end_src
 
-        NObj    -- Number of objective functions
+- NObj :: ~int~, Number of objective functions
 
         NParam  -- Number of parameters for the objective function arguments
                    len(x) == NParam
