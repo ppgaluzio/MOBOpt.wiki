@@ -78,3 +78,53 @@
 # - ~Front~ :: Front Filename
 
 * =MOBayesianOpt=
+
+This is the object provided in this package. These are the arguments it takes when instantiated:
+
+~class MOBayesianOpt(object):
+
+    def __init__(self, target, NObj, NParam, pbounds, constraints=[],
+                 verbose=False, Picture=True, TPF=None,
+                 n_restarts_optimizer=100, Filename=None, MetricsPS=True):~
+
+
+        target  -- functions to be optimized
+                   def target(x): x is a np.array
+                       return [f_1, f_2, ..., f_NObj]
+
+        NObj    -- Number of objective functions
+
+        NParam  -- Number of parameters for the objective function arguments
+                   len(x) == NParam
+
+        pbounds -- numpy array with bounds for each parameter
+                   pbounds.shape == (NParam,2)
+
+        constraints -- list of dictionary with constraints
+                   [{'type': 'ineq', 'fun': constr_fun}, ...]
+
+                   def constr_fun(x):
+                       return g(x) # >= 0
+
+        verbose -- Whether or not to print progress (default False)
+
+        Picture -- boolean (default True)
+                   whether or not to plot PF convergence
+
+        TPF -- np.ndarray (default None)
+               Array with the True Pareto Front for calculation of
+               convergence metrics
+
+        n_restarts_optimizer -- int (default 100)
+             GP parameter, the number of restarts of the optimizer for
+             finding the kernel’s parameters which maximize the log-marginal
+             likelihood.
+
+        Filename -- string (default None)
+             Partial metrics will be
+             saved at filename, if None nothing is saved
+
+        MetricsPS -- boolean (default True)
+             whether os not to calculate metrics with the Pareto Set points
+
+        Based heavily on github.com/fmfn/BayesianOptimization
