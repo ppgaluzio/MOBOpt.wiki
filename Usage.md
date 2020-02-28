@@ -222,6 +222,8 @@ WriteSpace(filename="space"):
 ReadSpace(self, filename="space.npz"):
 ```
 
+Can be used in the place of `initialize`
+
 <a id="orgb94fc88"></a>
 
 ## Attributes
