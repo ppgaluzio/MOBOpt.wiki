@@ -104,7 +104,7 @@ A ~MOBayesianOpt~ object represents a full multi-objective optimization problem.
 - pbounds :: ~numpy.ndarray~ with bounds for each parameter,
              ~pbounds.shape~ must be equal to ~(NParam,2)~
 
-             For example, for a problem with three dimensional search space, ~pbounds~ would be similar to:
+             For example, for a problem with three dimensional search space, with variables /x, y/ and /z/, ~pbounds~ would be similar to:
 
              #+begin_src Python
              pbounds = numpy.array([[x_min, x_max], [y_min, y_max], [z_min, z_max]])
