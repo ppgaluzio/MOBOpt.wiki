@@ -2,6 +2,7 @@
 
 
 
+
 # * Usage of the method
 
 # Following there is a MWE of the MOBOpt:
@@ -75,3 +76,5 @@
 # - ~Prob~ :: Probability
 # - ~q~ :: Q
 # - ~Front~ :: Front Filename
+
+* =MOBayesianOpt=
