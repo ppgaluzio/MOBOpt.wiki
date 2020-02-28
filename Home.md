@@ -46,12 +46,14 @@ different objectives.
 To use the optimizer, it is necessary to instantiate a `MOBayesianOpt`
 object.
 
-    import mobopt as mo
+```python
+import mobopt as mo
 
-    Optimizer = mo.MOBayesianOpt(target=objective,
-                                 NObj=NObj,
-                                 NParam=NParam,
-                                 pbounds=bounds)
+Optimizer = mo.MOBayesianOpt(target=objective,
+                             NObj=NObj,
+                             NParam=NParam,
+                             pbounds=bounds)
+```
 
 The required arguments are:
 
@@ -66,14 +68,18 @@ objective functions the first random initial points necessary to
 initialize the method. The parameter `init_points` specifies how many
 random points will be calculated.
 
-    Optimizer.initialize(init_points=2)
+```python
+Optimizer.initialize(init_points=2)
+```
 
 And finally, the `maximize` method will actually run the optimization
 algorithm, it requires the argument `n_iter` which defines the number of
 iterations of the method (effectively the number of calls of the
 objective function)
 
-    front, pop = Optimizer.maximize(n_iter=NIter)
+```python
+front, pop = Optimizer.maximize(n_iter=NIter)
+```
 
 The `maximize` method returns two variables:
 
