@@ -6,6 +6,7 @@
         1.  [Output](#orgff10037)
     2.  [Methods](#org9b30314)
         1.  [`initialize`](#org70b190a)
+        2.  [`maximize`](maximize_link)
     3.  [Attributes](#orgb94fc88)
 
 
@@ -148,6 +149,9 @@ functions on selected locations
 probe the objective functions
 -   **`points`:** list of points in which to sample the method
 
+<a id="maximize_link"></a>
+
+### `maximize`
 
 <a id="orgb94fc88"></a>
 
