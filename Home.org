@@ -54,6 +54,20 @@ random points will be calculated.
 Optimizer.initialize(init_points=2)
 #+end_src
 
+And finally, the ~maximize~ method will actually run the optimization
+algorithm, it requires the argument ~n_iter~ which defines the number of
+iterations of the method (effectively the number of calls of the
+objective function)
+
 #+begin_src python
-front, pop = Optimize.maximize(n_iter=NIter)
+front, pop = Optimizer.maximize(n_iter=NIter)
 #+end_src
+
+The ~maximize~ method returns two variables:
+
+- ~front~ :: np.array of shape ~(nPts, NObj)~, with the Pareto Front of
+             the problem (results in objective space)
+- ~pop~ :: np.array of shape ~(nPts, NParam)~, with the Pareto Set of the
+           problem (results in search space)
+
+In both cases ~nPts~ represent the number of points in the Pareto Front.
