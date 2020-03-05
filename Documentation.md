@@ -20,7 +20,8 @@
 ```python
 class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
                     verbose=False, Picture=True, TPF=None,
-                    n_restarts_optimizer=100, Filename=None, MetricsPS=True)
+                    n_restarts_optimizer=100, Filename=None, MetricsPS=True,
+                    max_or_min='max', RandomSeed=None))
 ```
 
 A `MOBayesianOpt` object represents a full multi-objective optimization problem.
@@ -92,6 +93,18 @@ def constr_fun(x):
 -   **MetricsPS:** `bool`, (default `True`), whether or not to calculate
     metrics with the Pareto Set points
 
+-   **max_or_min:** `str` (default 'max'), whether the optimization
+             problem is a maximization problem ('max'), or a
+             minimization one ('min')
+
+-   **RandomSeed:** `{None, int, array_like}`, optional, Random seed
+            used to initialize the pseudo-random number generator. Can
+            be any integer between 0 and 2**32 - 1 inclusive, an array
+            (or other sequence) of such integers, or None (the
+            default). If seed is None, then RandomState will try to
+            read data from /dev/urandom (or the Windows analogue) if
+            available or seed from the clock otherwise. (Argument to
+            scipy RandomState)
 
 <a id="orgff10037"></a>
 
