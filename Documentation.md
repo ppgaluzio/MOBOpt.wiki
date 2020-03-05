@@ -251,3 +251,8 @@ The object has the following attributes:
 
 - `y_Pareto`: list of non-dominated points in objective space
 - `x_Pareto`: list of non-dominated points in search space
+- `space`: TargetSpace object with information of the history of iterations:
+    - `print(obj.space)`: pretty print the probed points in the simulation
+    - `x, f = obj.space[:]`: getitem from space, `x` and `f` are the
+      design variable and objective functions, respectively. Slices
+      can be used to get the values
