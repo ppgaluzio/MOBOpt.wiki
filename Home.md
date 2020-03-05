@@ -51,7 +51,6 @@ import mobopt as mo
 
 Optimizer = mo.MOBayesianOpt(target=objective,
                              NObj=NObj,
-                             NParam=NParam,
                              pbounds=bounds)
 ```
 
@@ -59,9 +58,9 @@ The required arguments are:
 
 1.  `target`: the function to be optimized;
 2.  `NObj`: the number of objective functions;
-3.  `NParam`: the dimensionality of the search space;
-4.  `pbounds`: numpy array with shape `(NParam, 2)` specifying the bounds
-    for the variables in the search space.
+3.  `pbounds`: numpy array with shape `(NParam, 2)` specifying the
+    bounds for the variables in the search space, where `NParam` is
+    the dimensionality of the search space;
 
 It is necessary to call the method `initialize` which probes the
 objective functions the first random initial points necessary to

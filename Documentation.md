@@ -18,7 +18,7 @@
 # `MOBayesianOpt`
 
 ```python
-class MOBayesianOpt(target, NObj, NParam, pbounds, constraints=[],
+class MOBayesianOpt(target, NObj, pbounds, constraints=[],
                     verbose=False, Picture=True, TPF=None,
                     n_restarts_optimizer=100, Filename=None, MetricsPS=True,
                     max_or_min='max', RandomSeed=None))
@@ -40,12 +40,10 @@ def target(x): # x is a np.array
 
 -   **NObj:** `int`, Number of objective functions
 
--   **NParam:** `int`, Number of parameters for the objective function
-    arguments (in other words the dimension of the search
-    space). `len(x) == NParam` returns `True`
-
 -   **pbounds:** `numpy.ndarray` with bounds for each parameter,
-    `pbounds.shape` must be equal to `(NParam,2)`
+    `pbounds.shape` must be equal to `(NParam,2)`, where `NParam` is
+    Number of parameters for the objective function arguments (in
+    other words the dimension of the search space)
 
     For example, for a problem with three dimensional search
     space, with variables *x, y* and *z*, `pbounds` would be
