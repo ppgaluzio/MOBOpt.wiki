@@ -150,7 +150,7 @@ replaced with `numpy.nan`.
 ### `initialize`
 
 ```python
-initialize(self, init_points=None, Points=[])
+initialize(self, init_points=None, Points=None, Y=None)
 ```
 
 Initialize the optimization method by evaluating the objective
@@ -160,7 +160,12 @@ functions on selected locations
 
 -   **`init_points`:** `int`, Number of random points in which to
 probe the objective functions
--   **`points`:** list of points in which to sample the method
+-   **`points`:** (optional) list of points in which to sample the
+    method
+-   **`Y`:** (optional) list values of the objective function at the
+            points in `Points`. If not provided the method evaluates
+            the objective at the points in `Points`
+
 
 <a id="maximize_link"></a>
 
